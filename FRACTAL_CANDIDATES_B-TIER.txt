@@ -1,0 +1,282 @@
+FRACTAL CANDIDATES
+Royal Court fractals from differences of odd zeta values
+28 December 2026  |  Fraktalien  |  B-Tier  |  revision 1
+
+The same sequence of lengths produces a thin binary Cantor set, a fat
+Cantor set of length 3/32 and a planar set with sixfold symmetry. The
+planar set casts a solid shadow in an explicit range of directions.
+Historical priority has not been assessed.
+
+1. CANDIDATES AND TARGET
+
+C01  K, the binary set. Its Hausdorff dimension is 1/2. Its triple-sum
+     test detects whether each column of three binary rows uses both bits.
+C02  3K, the set of sums of three points of K. It has positive length
+     and empty interior. Adding one more copy of K fills an interval.
+C03  R, the planar Royal Court set. It encodes exactly the triples that
+     pass the test in C01. Its Hausdorff dimension is log(6)/log(4).
+C04  P_θ(R), the shadows of C03. At 30° the shadow is a Cantor set.
+     BX07 gives the angles for a single interval. BX08 gives examples
+     with exactly two and exactly three interval components.
+
+The target FRACTAL_CANDIDATES is the conjunction of BX01 through BX09
+below. All statements use the fixed weights in D01. No conjectural
+endpoint, choice of exceptional rows or zeta independence result is used.
+
+2. DEFINITIONS
+
+D01  For real s > 1 put A(s) = ζ(s) - 1 = Σ_{n=2}^∞ n^(-s).
+     For j = 1, 2, ... put
+       S_j = A(2j+3),      T_j = S_{j+1},      S = S_1 = ζ(5) - 1,
+       w_j = S_j - T_j = ζ(2j+3) - ζ(2j+5).
+     These differences are used directly, with no additional denominator.
+
+D02  For a nonempty finite alphabet D in ℝ or ℂ put
+       E(D) = { Σ_{j≥1} w_j d_j  |  each d_j belongs to D }.
+     Put K = E({0,1}). For a binary row a let k(a) = Σ_{j≥1} w_j a_j.
+     For m ≥ 1, mK means the sum of m copies of K, allowing repetition.
+     Write a·K for scalar multiplication and a+K for a translate.
+     λ is Lebesgue measure on the line. dim_H is Hausdorff dimension.
+     A cylinder of depth n fixes the first n digits. Its hull on the
+     line is the closed interval between its least and greatest points.
+
+D03  Let ω = exp(2πi/3), U = {ξ in ℂ | ξ^6 = 1}, and R = E(U).
+     The projection on an axis at angle θ is P_θ(z) = Re(exp(-iθ) z).
+     By rotation and reflection it suffices to study 0 ≤ θ ≤ π/6.
+     Use u = √3 tan θ in this sector. Thus 0 ≤ u ≤ 1.
+
+D04  A triple (x,y,z) in K³ passes the Royal Court test when
+       x + y + z belongs to S + K.
+     A fat Cantor set here means a compact, perfect, nowhere dense
+     subset of the line of positive Lebesgue measure.
+
+3. ENDPOINT INDEX AND DEPENDENCIES
+
+ID    Statement                                           Uses
+BX01  Tail bounds, asymptotics and monotone ratios         D01–02
+BX02  Dimension for separated finite alphabets             D02, BX01
+BX03  Binary sums and the exact triple test                D04, BX01–02
+BX04  3K is a fat Cantor set of length 3/32               BX01, BX03
+BX05  4K = [0,4S]                                         BX01, BX03
+BX06  Sixfold planar encoding and dimension                D03, BX02–03
+BX07  Exact criterion for a single interval shadow         BX01, BX06
+BX08  Finite unions, the 30° shadow and its fibers         BX02, BX06–07
+BX09  Two probability laws on the same support 3K          BX03–04
+
+4. DERIVATIONS
+
+BX01  Scale and separation
+
+Telescoping gives Σ_{k≥j} w_k = S_j and Σ_{k>j} w_k = T_j.
+In particular E(D) is compact by uniform convergence on the compact
+product of finite alphabets. The following inequalities are strict.
+
+       3T_j < w_j < 4T_j,       w_j / T_j decreases to 3.           (1)
+
+For s = 2j+3 ≥ 5, A(s) > 4A(s+2) follows termwise, with strict
+inequality for every term n ≥ 3. In the opposite direction,
+
+       Σ_{n≥3} (2/n)^s ≤ 32(3^(-5) + ∫_3^∞ x^(-5) dx)
+                       = 56/243 < 1/4.
+
+Thus A(s) < (5/4)2^(-s) ≤ 5A(s+2). Subtracting A(s+2) proves
+both bounds in (1). Strict Cauchy–Schwarz applied to n^(-s/2) and
+n^(-(s+4)/2), n ≥ 2, gives A(s+2)^2 < A(s)A(s+4), so the ratio
+A(s)/A(s+2) strictly decreases along the sequence. Dominated convergence
+in Σ_{n≥2} (2/n)^s gives A(s) ~ 2^(-s), proving the limit and
+
+       S_j ~ 4^(-j)/8,   T_j ~ 4^(-j)/32,   w_j ~ 3·4^(-j)/32.     (2)
+
+BX02  A dimension calculation used throughout
+
+For q ≥ 2 symbols let δ be their minimum mutual distance and L their
+diameter. If 3δ > L, the coding map is one-to-one and
+
+       dim_H E(D) = log(q)/log(4).                                  (3)
+
+Indeed, two words first differing at j have image distance between
+δ w_j - L T_j and L S_j. By (1) and (2) these bounds give positive
+constants c,C with c·4^(-j) ≤ distance ≤ C·4^(-j), uniformly in j.
+The same proof works for uniformly bounded alphabets varying by level
+when each has q symbols, separation at least δ and diameter at most L.
+
+For clarity, the q^n depth-n cylinders have diameters at most C·4^(-n).
+This gives the upper bound in (3). Give each prefix of length n mass
+q^(-n) using the uniform product measure. Different depth-n cylinders
+are separated by at least c·4^(-n). For small r choose n so that
+c·4^(-n-1) ≤ 2r < c·4^(-n). A ball of radius r meets at most one
+such cylinder. Its mass is at most q^(-n) ≤ (8r/c)^(log(q)/log(4)).
+Summing this estimate over covers gives the reverse dimension bound.
+The injective coding is a homeomorphism by compactness.
+
+BX03  Sums, columns and the Royal Court test
+
+For every positive integer m,
+
+       mK = E({0,1,...,m}).                                        (4)
+
+Add the bits column by column. Conversely a digit d is realized by
+placing ones in the first d of the m rows in that column. For m ≤ 3
+the expansion is unique, since at a first difference j the distance
+is at least w_j - mT_j > 0. For m = 1,2 equation (3) gives
+
+       dim_H K = 1/2,       dim_H(2K) = log(3)/log(4).
+
+Since S has all digits equal to one, S+K uses exactly the digits 1,2
+in (4) with m = 3. Thus for any three binary rows a,b,c,
+
+       k(a)+k(b)+k(c) ∈ S+K
+       iff  a_j+b_j+c_j ∈ {1,2} for every j.                        (5)
+
+The six allowed columns are 100, 010, 001, 011, 101, 110. This is the
+arithmetic link between the real and planar candidates.
+
+BX04  Exact positive length at three summands
+
+For a fixed prefix with value p, the depth-n hull for 3K is
+[p,p+3T_n]. At each split j, adjacent child hulls leave a gap of length
+
+       w_j - 3T_j = A(2j+3) - 4A(2j+5) > 0.
+
+The level-n union consists of 4^n disjoint intervals. These compact
+unions decrease to 3K because the hull diameters tend to zero and
+each nested sequence specifies a digit sequence. Continuity of measure
+from above and (2) give
+
+       λ(3K) = lim_{n→∞} 3·4^n T_n = 3/32.                          (6)
+
+A nontrivial interval in 3K would lie in one hull at every level.
+Their lengths tend to zero. Changing a digit arbitrarily far out gives
+a distinct arbitrarily close point by BX03. Thus 3K is a fat Cantor
+set. In particular its Hausdorff dimension is 1.
+
+BX05  The fourth summand fills every gap
+
+At step j, the five intervals d w_j + [0,4T_j] for d = 0,...,4
+cover [0,4S_j]. Consecutive intervals overlap by (1). Starting with
+any point of [0,4S], choose a covering interval, subtract d w_j and
+repeat on the remaining tail. The residual is at most 4T_j after
+step j and tends to zero. Equation (4) now gives 4K = [0,4S].
+All higher sums are intervals by the same argument with m ≥ 4.
+
+BX06  The planar set
+
+The map (x,y,z) ↦ x + ωy + ω²z gives a bijection from passing triples
+in K³ to R. In the order of the columns listed after (5), the digit
+images are
+
+       1, ω, ω², -1, -ω, -ω².
+
+This follows from 1+ω+ω² = 0. Each direction determines its column.
+For U, δ = 1 and L = 2, so BX02 gives uniqueness of the direction
+sequence, the claimed bijection and
+
+       dim_H R = log(6)/log(4) ≈ 1.2924812504.                       (7)
+
+Multiplying by any sixth root of unity or conjugating permutes U.
+This proves the asserted symmetries. The ratios in (1) vary with j,
+so a constant contraction factor is unnecessary for (7).
+
+BX07  The full interval criterion
+
+Write Q_θ = P_θ(R)/cos θ in the sector of D03 and put
+
+       h = 2(ζ(7)-1)/(ζ(5)-ζ(7)),       g(u) = max(u,1-u).
+
+Then the exact equivalence is
+
+       P_θ(R) = [-S cos θ, S cos θ]   iff   1-h ≤ u ≤ h.             (8)
+
+Indeed the normalized projections of U give the alphabet
+
+       D(u) = {±1, ±(1+u)/2, ±(1-u)/2}.
+
+Thus Q_θ = E(D(u)). In order, the spacings are (1-u)/2, u, 1-u, u,
+(1-u)/2, allowing ties. The largest spacing is g(u). The convex hull
+of the tail starting at j is [-S_j,S_j]. The next child hulls are
+d w_j + [-T_j,T_j] for d in D(u). They cover the parent precisely
+when g(u) ≤ 2T_j/w_j. By BX01 the right side increases strictly from
+h to 2/3. Failure at the first split leaves a permanent open gap.
+Success there gives coverage at every split. Repeated digit choice,
+with residual bounded by T_j after j steps, realizes every point in
+[-S,S]. This proves (8), including the two boundary angles.
+
+In the sector 0° to 30° the interval of angles is therefore
+
+       [ arctan((1-h)/√3), arctan(h/√3) ]
+       ≈ [13.495813°, 18.641761°].
+
+Here h ≈ 0.584305256. The exact formulas determine the endpoints.
+The other sectors follow by reflection and rotation through 60°.
+
+BX08  Other shadows and their fibers
+
+If 1/3 < u < 2/3 then g(u) < 2/3. Choose J with 2T_J/w_J ≥ g(u).
+The proof of BX07 fills every tail beginning at J. Fixing the first
+J-1 symbols expresses the whole projection as a union of at most
+6^(J-1) closed intervals. This is a sufficient condition for a finite
+union. Only the single-interval criterion in (8) is an equivalence.
+
+For two explicit cases, write h_j = 2T_j/w_j. We have h_1 < 3/5 < h_2.
+To see this without decimal approximations, expand the series to get
+
+       3A(5) - 13A(7) ≥ -1/2^7 + 14/3^7 + 35/4^7 > 0,
+       3A(7) - 13A(9) ≤ -1/2^9 + 14/3^9 + 3(4^(-7)+4^(-6)/6) < 0.
+
+The second bound uses the integral test on Σ_{n≥4} n^(-7).
+By (1), h_1 > 1/2. For u = 2/5 or 3/5 the largest spacing is 3/5,
+so every child hull at level one is filled by the remaining tail.
+A gap survives exactly where a first-level digit spacing exceeds h_1.
+
+       u = 2/5    one central gap      exactly two closed intervals
+       u = 3/5    two side gaps        exactly three closed intervals
+
+At θ = 30° one has u = 1 and D(u) = {-1,0,1}. Hence
+
+       P_{π/6}(R) = (√3/2)·(2K - S),
+       dim_H P_{π/6}(R) = log(3)/log(4).
+
+Here 2K - S denotes translation of the sumset by -S. By BX02 the
+shadow is homeomorphic to the space of ternary sequences, a Cantor
+set. For each point in this shadow its projected digits are unique.
+Each of those digits has exactly two preimages in U. At every level
+the two possible symbols have separation at least 1 and diameter at
+most 2. Applying the variable-alphabet form of BX02 to the fiber
+gives dimension 1/2 for every nonempty fiber of this projection.
+
+BX09  The same fat Cantor set supports two different laws
+
+Let X,Y,Z be independent copies of k(a), with all bits independent
+and fair. In this paragraph 2Y denotes twice the random variable Y.
+Both X+2Y and X+Y+Z have support 3K. Their respective digit laws on
+the alphabet 0,1,2,3 are
+
+       (1,1,1,1)/4     and     (1,3,3,1)/8.
+
+These follow by counting bit choices. Digits are independent across
+levels, and every prefix has positive probability. Prefix cylinders
+shrink to points, proving the support assertion.
+
+Each depth-n cylinder of 3K is a translate of the same tail set.
+They are disjoint, so (6) gives length (3/32)·4^(-n) per cylinder.
+The law of X+2Y agrees with normalized Lebesgue measure on 3K on
+all such cylinders, which generate its Borel sets by unique coding.
+For X+Y+Z the frequency of digit zero tends almost surely to 1/8
+by the strong law of large numbers. For X+2Y it tends to 1/4.
+These disjoint Borel events prove mutual singularity. In particular
+the ordinary threefold convolution is singular even though its
+support has positive length.
+
+5. EVIDENCE AND SCOPE
+
+BX01–BX09 have on-paper derivations above. Standard background includes
+compactness of finite-alphabet products, elementary real analysis,
+Hausdorff measure, product probability and the strong law of large
+numbers. No Lean compilation, kernel verification or certification is
+claimed. The scope does not include historical priority or a complete
+classification of disconnected shadows.
+
+CX assumptions used    None
+Active WX endpoints    None
+A-Tierability ready
+Remaining WX endpoints: 0
