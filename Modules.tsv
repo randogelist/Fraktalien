@@ -5,7 +5,7 @@ FractalCandidates/Spine/Expansion.lean	111	6	FractalCandidates.Spine.Basic
 FractalCandidates/Spine/Digits.lean	176	12	FractalCandidates.Spine.Expansion
 FractalCandidates/Spine/Plane.lean	203	18	FractalCandidates.Spine.Dimension, FractalCandidates.Spine.Digits
 FractalCandidates/Spine/Fibers.lean	177	15	FractalCandidates.Spine.Plane
-FractalCandidates/Spine/Projection.lean	234	15	FractalCandidates.Spine.Fibers
+FractalCandidates/Spine/Projection.lean	239	15	FractalCandidates.Spine.Fibers
 FractalCandidates/Spine/Scale.lean	279	21	FractalCandidates.Spine.Basic
 FractalCandidates/Spine/Cases.lean	140	7	FractalCandidates.Spine.Projection, FractalCandidates.Spine.Scale
 FractalCandidates/Spine/Fat.lean	222	11	FractalCandidates.Spine.Digits
