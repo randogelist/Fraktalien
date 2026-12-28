@@ -10,5 +10,5 @@ FractalCandidates/Spine/Scale.lean	279	21	FractalCandidates.Spine.Basic
 FractalCandidates/Spine/Cases.lean	140	7	FractalCandidates.Spine.Projection, FractalCandidates.Spine.Scale
 FractalCandidates/Spine/Fat.lean	222	11	FractalCandidates.Spine.Digits
 FractalCandidates/Spine/Laws.lean	366	18	FractalCandidates.Spine.Basic
-FractalCandidates/Spine/Endpoints.lean	125	11	FractalCandidates.Spine.Cases, FractalCandidates.Spine.Fat, FractalCandidates.Spine.Laws
+FractalCandidates/Spine/Endpoints.lean	128	11	FractalCandidates.Spine.Cases, FractalCandidates.Spine.Fat, FractalCandidates.Spine.Laws
 FractalCandidates/main.lean	12	1	FractalCandidates.Spine.Endpoints
