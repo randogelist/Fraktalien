@@ -1,4 +1,4 @@
-# Fractal candidates · PreLean r1
+# Fractal candidates · BX01–BX09
 
 The entry module is `FractalCandidates.main`. Its theorem
 `FractalCandidates.FRACTAL_CANDIDATES` conjoins the results indexed
@@ -7,19 +7,22 @@ in the `FractalCandidates` namespace.
 
 [Mathematical source at revision 1](https://github.com/randogelist/Fraktalien/blob/aaeb27893cc70ab4694e48f67eff3fe4aae4ea97/FRACTAL_CANDIDATES_B-TIER.txt)
 
-## Status
+## Native build
 
-Prepared Lean source. No compiler or kernel result has been obtained.
-There are no additional conjecture parameters in the aggregate statement.
-Every indexed result has a proposed proof body. The next verification
-step is a native Leaner build of the entry module, including its imports.
-A successful build would still require a separate evidence review.
+[Leaner 1 run 52232256553](https://github.com/randogelist/test/actions/runs/52232256553/job/161522613593)
+built `+FractalCandidates.main:leanArts` with exit code 0 on 28 December 2026.
+The aggregate theorem has no additional conjecture parameters.
+Final certification and database admission are separate steps.
 
-The package pins Lean 4.33.0 and Mathlib
-`db584cd6d46c92f209a44c0f1c829460d327499d`. These match the existing
-native worker baseline. It contains source only. The separate single-file
-edition imports Mathlib and concatenates the same modules in dependency
-order. Use one edition per build to avoid duplicate declarations.
+The [project revision](https://github.com/randogelist/Fraktalien/commit/7cab4d9fe73296199fed9a7cc43eebee5ace5661) and
+[CI copy](https://github.com/randogelist/attack-on-stokes/tree/fae01b4f49b660329cfec749da3a42d4851bf957/Fraktalien)
+match across all 13 Lean modules and three build files. The
+[request](https://github.com/randogelist/test/blob/80973e075bcfe8044071fd36c3a7cbe3dbbfd021/requests/fraktalien-bx01-bx09-fae01b4-e01-r7.json)
+pins the worker, source, package and target.
+
+The package uses Lean 4.33.0 and Mathlib
+`db584cd6d46c92f209a44c0f1c829460d327499d`. The standalone r1 file
+predates the CI fixes. Use the modular source for this revision.
 
 ## Reading the definitions
 
